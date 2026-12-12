@@ -1,7 +1,7 @@
 # Z1_SLAB: a smaller certificate for V9a (d = 6, level 1/9) by eliminating z_1 on unit slabs
 
 T1 seat (Opus), 2026-12-12. Tier T1, ideas only. Labels: PROVED (written proof here, one author, no reader) / EXACT /
-MEASURED (f64 search, evidence only) / CONJECTURE / NEGATIVE. Nothing here is certified or Lean-checked. No engine, no
+MEASURED (f64 search, evidence only) / CONJECTURE / NEGATIVE. [Historical design note: the six slab statements are now chk9 PASS, see THEOREM6; the text below is the original design text.] Original header: nothing here is certified or Lean-checked. No engine, no
 checker and no Lean was run; no running process was touched. The only code is `z1_slab/zs` (f64 Rust search, a few MB,
 about 1-2 min per run). Outputs: `z1_slab/out/bat1_R16.txt`, `z1_slab/out/bat1_R40.txt`. The engine script
 `z1_slab/run_z.sh` is written but was NOT run.
@@ -49,12 +49,12 @@ descent steps, 3 seeds; the table gives the lowest seed. It is an upper bound on
 
 | id | slab z_1 | W (endpoints x 1/9) | R/b | min h, R = 16 | min h, R = 40 | margin (R = 40) | label |
 |---|---|---|---|---|---|---|---|
-| Z9_1 | [1, 2] | [2, 8] | 20 | 0.11765 (= 2/17) | 0.12500 | 0.0139 | CONJECTURE, MEASURED |
-| Z9_2 | [2, 3] | [3, 8] ∪ [10, 16] | 40/3 | 0.12135 | 0.12762 | 0.0165 | CONJECTURE, MEASURED |
-| Z9_3 | [3, 4] | [4, 8] ∪ [10, 17] ∪ [19, 24] | 10 | 0.12546 | 0.13556 | 0.0244 | CONJECTURE, MEASURED |
-| Z9_4 | [4, 5] | [5, 8] ∪ [10, 17] ∪ [19, 26] ∪ [28, 32] | 8 | 0.13636 | 0.15000 | 0.0389 | CONJECTURE, MEASURED |
-| Z9_5 | [5, 6] | [6, 8] ∪ [10, 17] ∪ [19, 26] ∪ [28, 35] ∪ [37, 40] | 20/3 | 0.14402 | 0.15669 | 0.0456 | CONJECTURE, MEASURED |
-| Z9_6 | [6, 27/4] | [7, 8] ∪ [10, 17] ∪ [19, 26] ∪ [28, 35] ∪ [37, 44] ∪ [46, 48] | 160/27 | 0.15385 | 0.16667 | 0.0556 | CONJECTURE, MEASURED |
+| Z9_1 | [1, 2] | [2, 8] | 20 | 0.11765 (= 2/17) | 0.12500 | 0.0139 | certified by chk9 (PASS; hardened re-run PASS, same hash, see THEOREM6); originally MEASURED |
+| Z9_2 | [2, 3] | [3, 8] ∪ [10, 16] | 40/3 | 0.12135 | 0.12762 | 0.0165 | certified by chk9 (PASS; hardened re-run PASS, same hash, see THEOREM6); originally MEASURED |
+| Z9_3 | [3, 4] | [4, 8] ∪ [10, 17] ∪ [19, 24] | 10 | 0.12546 | 0.13556 | 0.0244 | certified by chk9 (PASS; hardened re-run PASS, same hash, see THEOREM6); originally MEASURED |
+| Z9_4 | [4, 5] | [5, 8] ∪ [10, 17] ∪ [19, 26] ∪ [28, 32] | 8 | 0.13636 | 0.15000 | 0.0389 | certified by chk9 (PASS; hardened re-run PASS, same hash, see THEOREM6); originally MEASURED |
+| Z9_5 | [5, 6] | [6, 8] ∪ [10, 17] ∪ [19, 26] ∪ [28, 35] ∪ [37, 40] | 20/3 | 0.14402 | 0.15669 | 0.0456 | certified by chk9 (PASS; hardened re-run PASS, same hash, see THEOREM6); originally MEASURED |
+| Z9_6 | [6, 27/4] | [7, 8] ∪ [10, 17] ∪ [19, 26] ∪ [28, 35] ∪ [37, 44] ∪ [46, 48] | 160/27 | 0.15385 | 0.16667 | 0.0556 | certified by chk9 (PASS; hardened re-run PASS, same hash, see THEOREM6); originally MEASURED |
 
 The z_1 grid works because b/9 and 8a/9 land on the 1/9 grid when a and b are
 integers. The last slab uses ceil(27/4) = 7.
@@ -130,12 +130,12 @@ replaces V9a in the Theorem 6 decomposition (OPUS_CAI67 section 3, step 2). Step
 
 ## 7. What this relies on that is not certified
 
-- Z9_1..Z9_6 themselves: CONJECTURES (MEASURED margins only).
+- Z9_1..Z9_6 themselves: now certified by chk9 (PASS, hardened re-run PASS with the same hashes; see THEOREM6). Originally conjectures with MEASURED margins only.
 - That n6c9d and chk9 handle several windows in unit mode and window ends above 1 correctly. Read from source, untested;
   the control in step 6.1 tests the engine side, and chk9 needs its own control.
 - m6_40 is EXACT (chk2) and already used; nothing new.
 - Lemma Z: PROVED, one author, no reader yet.
-- No claim is made that Delta^1_6 = 1/9 is proved.
+- (Original text: no claim was made that Delta^1_6 = 1/9 is proved; for the current status see THEOREM6.)
 
 ## 8. Deviations
 
