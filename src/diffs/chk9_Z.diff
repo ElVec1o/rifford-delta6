@@ -1,0 +1,25 @@
+--- ../../cai67/chk9/src/main.rs	2026-12-11 22:58:33
++++ src/main.rs	2026-12-12 17:51:59
+@@ -70,6 +70,22 @@
+             { let mut a = zero(); a[1] = -81; a[2] = 801; a },          // 89 rho_3 - 9 rho_2 >= 0 (z_2 <= (89/9) z_1)
+             { let mut a = zero(); a[0] = 9; a[6] = -9 * r; a }])  }      // 1 - R rho_7 >= 0
+         
++        // Z1_SLAB (seat T2, 2026-12-12): Lemma Z unit-frame statements Z9_<k>_R<R>, n = 6, several windows, one extra root row.
++        // slab k: z_1 in [a,b]; windows at scale 9 (lo,hi); root row  Bn - Bd*R*rho_6 >= 0  (omega_5 = z_6/z_1 >= R*Bd/Bn), x9.
++        g if g.starts_with("Z9_") => {
++            let p: Vec<&str> = g.split('_').collect(); if p.len() != 3 || !p[2].starts_with('R') { return None; }
++            let k: usize = p[1].parse().ok()?; let r: i128 = p[2][1..].parse().ok()?;
++            let (bn, bd, w): (i128, i128, Vec<(i128, i128)>) = match k {
++                1 => (2, 1, vec![(2, 8)]),
++                2 => (3, 1, vec![(3, 8), (10, 16)]),
++                3 => (4, 1, vec![(4, 8), (10, 17), (19, 24)]),
++                4 => (5, 1, vec![(5, 8), (10, 17), (19, 26), (28, 32)]),
++                5 => (6, 1, vec![(6, 8), (10, 17), (19, 26), (28, 35), (37, 40)]),
++                6 => (27, 4, vec![(7, 8), (10, 17), (19, 26), (28, 35), (37, 44), (46, 48)]),
++                _ => return None };
++            (6, true, w.iter().map(|&(l, h)| (0i64, l, h)).collect(), vec![{ let mut a = zero(); a[0] = 9 * bn; a[5] = -9 * bd * r; a }]) }
++        // control statement (false by MEASURED search, z1_slab/ctl_z.sh): window [10/9,16/9], row 10 - 16 rho_6 >= 0.
++        "CTL_Z" => (6, true, vec![(0, 10, 16)], vec![{ let mut a = zero(); a[0] = 90; a[5] = -144; a }]),
+         g if g.starts_with("LS_") => { // generic list statement St(f; l): LS_<f>_<j>:<k>_<j>:<k>... (phase frame, windows [k+1/8, k+7/8] at dilation j, no extra rows)
+             let p: Vec<&str> = g.split('_').collect(); let f: usize = p.get(1)?.parse().ok()?; let mut es = Vec::new();
+             for e in &p[2..] { let mut q = e.split(':'); es.push((q.next()?.parse::<i64>().ok()?, q.next()?.parse::<i64>().ok()?)); }

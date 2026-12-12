@@ -1,0 +1,3 @@
+#!/bin/bash
+/Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/cai67/chk9/target/release/chk9 /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/cai67/cert9/V9b_40r table=/Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/cai67/cert9/certified9.tab thr=2 > /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/cai67/cert9/V9b_40r.verdict 2>&1
+grep VERDICT /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/cai67/cert9/V9b_40r.verdict

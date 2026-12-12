@@ -1,0 +1,4 @@
+note: statement Z9_3_R40 matches the checker's table (windows, root rows)
+note: PINNED statement Z9_3_R40: n=6 unit=true windows(scale 9)=[4/9,8/9]+[10/9,17/9]+[19/9,24/9] extra root rows (scale 9, [const, rho_2..]) = [36, 0, 0, 0, 0, -360]
+stats: nodes=20435002 leaves=20434850 children=20434849 dead=0 close_empty=0 close_split=152 items=154 facts=517564876 proved_by_rounding=516535817 small_den=1020543 exact_basis=748 exact_lp=7768 empty_cells=0 shifted_cuts=6 maxden=4987 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/z1_slab/chk/Z9_3_fix id=Z9_3_R40 hash=6149bb1336a87b15 hdrhash=c90d7f56afe95ec6 hash_with_header=9506585c858676b6

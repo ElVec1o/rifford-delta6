@@ -1,0 +1,14 @@
+{
+  "title": "The one-round constant Delta^1_6 = 1/9 for six runners: computer-assisted proof, certificates, and a conditional Lean 4 theorem",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "creators": [{"name": "Bonfioli, Vico"}],
+  "description": "Companion record for the result Delta^1_6 = 1/9 (one-round constant for six runners). The value is established by computer-assisted proof whose certificates are accepted only by the author's own checkers (including a hardened copy); there is no independent referee and the work is not peer reviewed. The record contains the certificate hashes, Rust sources of the engines and checkers, written proofs, reader reports, and a Lean 4 file set whose theorem delta1_six_eq_of_cases proves the conclusion conditionally on ten explicit hypotheses (HM6_40, HZ1 to HZ6, HV9b, HP1, HL23); those hypotheses are not proved in Lean. The Lean files are not built stand-alone here. The hardened re-run of one certificate (V9b_40r) may be pending at the time of release; see the README. Code, computations and text were produced by Claude (Anthropic); questions and directions came from the author.",
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25103754", "relation": "isSupplementTo", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25022471", "relation": "isSupplementTo", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.24953580", "relation": "isSupplementTo", "scheme": "doi"}
+  ]
+}

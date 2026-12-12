@@ -1,0 +1,31 @@
+N6CERT 1
+args n=6 D=9 zp=1 wins=0:2/9~8/9 xrow=2:0:0:0:0:-40 il=5,1:0,2:0,3:0,5:0;5,1:0,2:0,4:0,5:0;5,2:0,3:0,4:0,5:0;4,1:0,2:0;4,1:0,3:0;4,2:0,3:0;4,1:0,2:0,3:0 icl=127 id=Z9_1_R40 score=2 subs=0 wtry=8 pfix=1 pool=1 wtry2=8 kn=1 rmin=0 out=/Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/z1_slab/runs/Z9_1_R40 thr=3 wall=3000 cert=1
+id Z9_1_R40
+mode unit
+n 6
+nv 5
+scale 9
+win 0 2 8
+root 0 9 0 0 0 0
+root 9 -9 0 0 0 0
+root 0 0 9 0 0 0
+root 9 0 -9 0 0 0
+root 0 0 0 9 0 0
+root 9 0 0 -9 0 0
+root 0 0 0 0 9 0
+root 9 0 0 0 -9 0
+root 0 0 0 0 0 9
+root 9 0 0 0 0 -9
+root 0 9 -9 0 0 0
+root 0 0 9 -9 0 0
+root 0 0 0 9 -9 0
+root 0 0 0 0 9 -9
+root 18 0 0 0 0 -360
+list 0 5 1:0 2:0 3:0 5:0
+list 1 5 1:0 2:0 4:0 5:0
+list 2 5 2:0 3:0 4:0 5:0
+list 3 4 1:0 2:0
+list 4 4 1:0 3:0
+list 5 4 2:0 3:0
+list 6 4 1:0 2:0 3:0
+icl 127

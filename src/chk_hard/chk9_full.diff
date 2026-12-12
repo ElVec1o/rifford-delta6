@@ -1,0 +1,77 @@
+--- ../../cai67/chk9/src/main.rs	2026-12-11 22:58:33
++++ chk_hard/src/main.rs	2026-12-12 22:12:20
+@@ -70,6 +70,22 @@
+             { let mut a = zero(); a[1] = -81; a[2] = 801; a },          // 89 rho_3 - 9 rho_2 >= 0 (z_2 <= (89/9) z_1)
+             { let mut a = zero(); a[0] = 9; a[6] = -9 * r; a }])  }      // 1 - R rho_7 >= 0
+         
++        // Z1_SLAB (seat T2, 2026-12-12): Lemma Z unit-frame statements Z9_<k>_R<R>, n = 6, several windows, one extra root row.
++        // slab k: z_1 in [a,b]; windows at scale 9 (lo,hi); root row  Bn - Bd*R*rho_6 >= 0  (omega_5 = z_6/z_1 >= R*Bd/Bn), x9.
++        g if g.starts_with("Z9_") => {
++            let p: Vec<&str> = g.split('_').collect(); if p.len() != 3 || !p[2].starts_with('R') { return None; }
++            let k: usize = p[1].parse().ok()?; let r: i128 = p[2][1..].parse().ok()?;
++            let (bn, bd, w): (i128, i128, Vec<(i128, i128)>) = match k {
++                1 => (2, 1, vec![(2, 8)]),
++                2 => (3, 1, vec![(3, 8), (10, 16)]),
++                3 => (4, 1, vec![(4, 8), (10, 17), (19, 24)]),
++                4 => (5, 1, vec![(5, 8), (10, 17), (19, 26), (28, 32)]),
++                5 => (6, 1, vec![(6, 8), (10, 17), (19, 26), (28, 35), (37, 40)]),
++                6 => (27, 4, vec![(7, 8), (10, 17), (19, 26), (28, 35), (37, 44), (46, 48)]),
++                _ => return None };
++            (6, true, w.iter().map(|&(l, h)| (0i64, l, h)).collect(), vec![{ let mut a = zero(); a[0] = 9 * bn; a[5] = -9 * bd * r; a }]) }
++        // control statement (false by MEASURED search, z1_slab/ctl_z.sh): window [10/9,16/9], row 10 - 16 rho_6 >= 0.
++        "CTL_Z" => (6, true, vec![(0, 10, 16)], vec![{ let mut a = zero(); a[0] = 90; a[5] = -144; a }]),
+         g if g.starts_with("LS_") => { // generic list statement St(f; l): LS_<f>_<j>:<k>_<j>:<k>... (phase frame, windows [k+1/8, k+7/8] at dilation j, no extra rows)
+             let p: Vec<&str> = g.split('_').collect(); let f: usize = p.get(1)?.parse().ok()?; let mut es = Vec::new();
+             for e in &p[2..] { let mut q = e.split(':'); es.push((q.next()?.parse::<i64>().ok()?, q.next()?.parse::<i64>().ok()?)); }
+@@ -414,7 +430,7 @@
+             stats.nodes += 1;
+             let fs = facets(&cx.st, rd, &*cx.lists_ok)?;
+             for f in &fs { if lin_zero(f) && f[0] < 0 { return Err("witness has a constant negative facet".into()); } }
+-            let base = rows.len(); let mut cuts: Vec<usize> = Vec::new(); let mut lastrow: Option<F> = None;
++            let base = rows.len(); let mut cuts: Vec<usize> = Vec::new(); let mut lastrow: Option<F> = None; let mut last_dead = false;
+             loop {
+                 let tag2 = rd.u8()?; match tag2 {
+                     2 | 8 | 11 => { let tg = tag2; let idx = rd.u8()? as usize; if idx >= fs.len() { return Err("facet index out of range".into()); } stats.children += 1;
+@@ -422,13 +438,13 @@
+                         let h: F = if tg == 2 { fs[idx] } else { let e: i128 = if tg == 8 { 1 } else { rd_uleb(rd)? as i128 }; stats.shifted += 1; let mut h = zero(); for t in 0..=NVMAX { h[t] = 65536 * fs[idx][t]; } h[0] -= e; h };
+                         let (child, cont) = split(&h);
+                         for t in 0..=NVMAX { if child[t] + cont[t] != 0 { return Err("split: child + continuation != 0".into()); } }
+-                        rows.push(child); walk(cx, rd, rows, stats, depth + 1)?; rows.pop(); rows.push(cont); cuts.push(idx); lastrow = Some(cont); }
++                        rows.push(child); walk(cx, rd, rows, stats, depth + 1)?; rows.pop(); rows.push(cont); cuts.push(idx); lastrow = Some(cont); last_dead = false; }
+                     5 => { let idx = rd.u8()? as usize; if idx >= fs.len() { return Err("facet index out of range".into()); } stats.dead += 1;
+-                        prove(rows, &fs[idx], cx.st.nv, stats).map_err(|e| format!("DEAD child facet {}: {}", idx, e))?; rows.push(fs[idx]); cuts.push(idx); lastrow = Some(fs[idx]); }
++                        prove(rows, &fs[idx], cx.st.nv, stats).map_err(|e| format!("DEAD child facet {}: {}", idx, e))?; rows.push(fs[idx]); cuts.push(idx); lastrow = Some(fs[idx]); last_dead = true; }
+                     3 => { let flag = rd.u8()?;
+                         match flag {
+                             0 => { stats.leaves += 1; for (i, f) in fs.iter().enumerate() { if cuts.contains(&i) { continue; } prove(rows, f, cx.st.nv, stats).map_err(|e| format!("leaf facet {}: {}", i, e))?; } }
+-                            1 => { stats.close1 += 1; let lr = lastrow.ok_or("CLOSE 1 without a peeled facet")?; rows.pop(); prove(rows, &neg(&lr), cx.st.nv, stats).map_err(|e| format!("inner-empty claim: {}", e))?; rows.push(lr); }
++                            1 => { stats.close1 += 1; if last_dead { return Err("REJECT-IF-USED: CLOSE 1 after a DEAD facet (cell would be {f=0}, lower-dimensional, not covered by any witness; hardened chk9)".into()); } let lr = lastrow.ok_or("CLOSE 1 without a peeled facet")?; rows.pop(); prove(rows, &neg(&lr), cx.st.nv, stats).map_err(|e| format!("inner-empty claim: {}", e))?; rows.push(lr); }
+                             2 => { stats.close2 += 1; walk(cx, rd, rows, stats, depth + 1)?; }
+                             _ => return Err("bad CLOSE flag".into()),
+                         }
+@@ -504,8 +520,12 @@
+             let mut a: Vec<_> = sp.root.iter().map(|r| r.to_vec()).collect(); let mut b: Vec<_> = hdr.root.iter().map(|r| r.to_vec()).collect(); a.sort(); b.sort();
+             if sp.n != hdr.n || sp.unit != hdr.unit || sp.wins != hdr.wins || a != b { println!("VERDICT REJECT header of statement {} differs from the checker's own table (n/mode/windows/root rows)", hdr.id); std::process::exit(2); }
+             notes.push(format!("statement {} matches the checker's table (windows, root rows)", hdr.id));
++            let wsr: Vec<String> = sp.wins.iter().map(|w| format!("[{}/9,{}/9]", w.1, w.2)).collect();
++            let nb = base_root(sp.unit, sp.n).len();
++            let ex: Vec<String> = sp.root.iter().skip(nb).map(|r| format!("{:?}", &r[..=sp.nv])).collect();
++            notes.push(format!("PINNED statement {}: n={} unit={} windows(scale 9)={} extra root rows (scale 9, [const, rho_2..]) = {}", hdr.id, sp.n, sp.unit, wsr.join("+"), ex.join(" ")));
+         }
+-        None => notes.push(format!("statement id '{}' is not in the checker's table: root rows and windows are taken from the header (unchecked against a spec)", hdr.id)),
++        None => { println!("VERDICT REJECT statement id '{}' is not in the checker's own statement table (unpinned header is never trusted; hardened chk9)", hdr.id); std::process::exit(2); }
+     }
+     // certified-list table
+     let table: Vec<(usize, Vec<(i64, i64)>)> = match get("table") { Some(f) => std::fs::read_to_string(&f).unwrap_or_default().lines().filter(|l| l.starts_with("L ")).map(|l| { let p: Vec<&str> = l.split_whitespace().collect(); let f: usize = p[1].parse().unwrap(); let es: Vec<(i64, i64)> = p[2..p.len() - 1].iter().map(|e| { let mut q = e.split(':'); (q.next().unwrap().parse().unwrap(), q.next().unwrap().parse().unwrap()) }).collect(); (f, es) }).collect(), None => vec![] };
+@@ -558,7 +578,10 @@
+     // statement hash
+     let mut ids: Vec<(&u64, &(String, u64, u64))> = cx.done.iter().collect(); ids.sort_by_key(|x| *x.0);
+     let mut h = 0xcbf29ce484222325u64; for (id, v) in ids { h = fnv(&[h.to_le_bytes().as_slice(), &id.to_le_bytes(), &v.1.to_le_bytes()].concat()); }
+-    println!("VERDICT PASS {} id={} hash={:016x}", dir, hdr.id, h);
++    let partial = ONLY.load(std::sync::atomic::Ordering::Relaxed) != 0 || FROMITEMS.load(std::sync::atomic::Ordering::Relaxed);
++    let hdrtxt = std::fs::read(format!("{}/hdr.txt", dir)).unwrap_or_default(); let hh = fnv(&hdrtxt); let h2 = fnv(&[h.to_le_bytes().as_slice(), &hh.to_le_bytes()].concat());
++    if partial { println!("PARTIAL-NOT-A-VERDICT {} id={} hash={:016x} (only=/fromitems= mode: items outside the set were not proved; this is NOT a certificate check)", dir, hdr.id, h); std::process::exit(3); }
++    println!("VERDICT PASS {} id={} hash={:016x} hdrhash={:016x} hash_with_header={:016x}", dir, hdr.id, h, hh, h2);
+     if let (Some(name), Some(tf)) = (get("append"), get("table")) {
+         let mut f = std::fs::OpenOptions::new().append(true).create(true).open(tf).unwrap();
+         // a statement that proves St(m; l): its list is the one named in the header id table via args "listdef="

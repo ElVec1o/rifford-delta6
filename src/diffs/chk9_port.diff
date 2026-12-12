@@ -1,0 +1,79 @@
+1a2
+> // chk9 (OPUS_CAI67 2026-12-11): D=9 port of n6_exact/chk2 (level 1/9; every 8 of the scale-8 forms -> DD=9). Statement table: lists + V9a_R, V9b_R.
+9a11
+> const DD: i128 = 9; // OPUS_CAI67: level 1/9, all forms at scale 9 (FORMAT.md with 8 -> 9, 7 -> 8, 6 -> 7)
+33c35
+<             "scale" => if f[1] != "8" { return Err("scale".into()); },
+---
+>             "scale" => if f[1] != "9" { return Err("scale".into()); },
+45c47
+< fn wl(js: &[(i64, i64)]) -> Vec<(i64, i128, i128)> { js.iter().map(|&(j, k)| (j, 8 * k as i128 + 1, 8 * k as i128 + 7)).collect() }
+---
+> fn wl(js: &[(i64, i64)]) -> Vec<(i64, i128, i128)> { js.iter().map(|&(j, k)| (j, DD * k as i128 + 1, DD * k as i128 + DD - 1)).collect() }
+48,50c50,52
+<     for v in 0..nv { let mut a = zero(); a[1 + v] = 8; rows.push(a); let mut b = zero(); b[0] = 8; b[1 + v] = -8; rows.push(b); }
+<     for i in 3..=n { let mut a = zero(); a[1 + (i - 3)] = 8; a[1 + (i - 2)] = -8; rows.push(a); }
+<     if !unit { for i in 2..=n { let mut a = zero(); a[1 + (i - 2)] = 8; a[1 + (n - 1) + (i - 2)] = -8; rows.push(a); } }
+---
+>     for v in 0..nv { let mut a = zero(); a[1 + v] = DD; rows.push(a); let mut b = zero(); b[0] = DD; b[1 + v] = -DD; rows.push(b); }
+>     for i in 3..=n { let mut a = zero(); a[1 + (i - 3)] = DD; a[1 + (i - 2)] = -DD; rows.push(a); }
+>     if !unit { for i in 2..=n { let mut a = zero(); a[1 + (i - 2)] = DD; a[1 + (n - 1) + (i - 2)] = -DD; rows.push(a); } }
+61,65c63,72
+<         "U" => (7, true, vec![(0, 1, 7), (0, 9, 15)], vec![{ let mut a = zero(); a[0] = -56; a[1] = 376; a }]),               // 47 rho_2 - 7 >= 0 (x8)
+<         "P1" => (6, false, wl(&w3), vec![{ let mut a = zero(); a[0] = -72; a[1] = 712; a }]),                                   // 89 rho_2 - 9 >= 0
+<         "P2a" => (6, false, wl(&w2), vec![{ let mut a = zero(); a[0] = -72; a[1] = 712; a }]),
+<         "P2b" => (7, true, vec![(0, 1, 7), (0, 9, 15)], vec![{ let mut a = zero(); a[0] = -56; a[1] = 632; a }, { let mut a = zero(); a[0] = 8; a[1] = -72; a }, { let mut a = zero(); a[2] = 712; a[1] = -72; a }]), // 79 rho_2 >= 7; 1 >= 9 rho_2; 89 rho_3 >= 9 rho_2
+<         "FB" => (6, false, wl(&wa), vec![]),
+---
+>         // OPUS_CAI67 unit-frame statements at level 1/9, one window [1/9, 8/9]; R = delegation radius (z_6 <= R is method M, chk2).
+>         g if g.starts_with("V9a_") => { let r: i128 = g[4..].parse().ok()?; (7, true, vec![(0, 1, 8)], vec![
+>             { let mut a = zero(); a[0] = -36; a[1] = 243; a },          // 27 rho_2 - 4 >= 0   (z_1 <= 27/4), x9
+>             { let mut a = zero(); a[0] = 9; a[6] = -9 * r; a }])  }      // 1 - R rho_7 >= 0    (z_6 >= R), x9
+>         g if g.starts_with("V9b_") => { let r: i128 = g[4..].parse().ok()?; (7, true, vec![(0, 1, 8)], vec![
+>             { let mut a = zero(); a[0] = -81; a[1] = 900; a },          // 100 rho_2 - 9 >= 0  (z_1 <= 100/9)
+>             { let mut a = zero(); a[0] = 72; a[1] = -729; a },          // 8 - 81 rho_2 >= 0   (z_1 >= 81/8)
+>             { let mut a = zero(); a[1] = -81; a[2] = 801; a },          // 89 rho_3 - 9 rho_2 >= 0 (z_2 <= (89/9) z_1)
+>             { let mut a = zero(); a[0] = 9; a[6] = -9 * r; a }])  }      // 1 - R rho_7 >= 0
+>         
+99c106
+<             for q in 0..g.len() { let mut v = neg(&jf); v[st.rho(g[q])] += nq[q] * 8; val.push(v); }
+---
+>             for q in 0..g.len() { let mut v = neg(&jf); v[st.rho(g[q])] += nq[q] * DD; val.push(v); }
+102c109
+<             for q in (0..g.len()).rev() { if q + 1 < g.len() { let mut v = neg(&l); v[st.rho(g[q])] += 6; val.push(v); } let mut nl = zero(); for t in 0..=NVMAX { nl[t] = 2 * l[t]; } nl[st.rho(g[q])] += 2; l = nl; }
+---
+>             for q in (0..g.len()).rev() { if q + 1 < g.len() { let mut v = neg(&l); v[st.rho(g[q])] += DD - 2; val.push(v); } let mut nl = zero(); for t in 0..=NVMAX { nl[t] = 2 * l[t]; } nl[st.rho(g[q])] += 2; l = nl; }
+109,110c116,117
+<             let mut lo = zero(); lo[st.rho(i)] = 8 * m + 1; let mut up = zero(); up[st.rho(i)] = 8 * m + 7;
+<             if !st.unit { lo[st.yv(i)] = -8 * j; up[st.yv(i)] = -8 * j; }
+---
+>             let mut lo = zero(); lo[st.rho(i)] = DD * m + 1; let mut up = zero(); up[st.rho(i)] = DD * m + DD - 1;
+>             if !st.unit { lo[st.yv(i)] = -DD * j; up[st.yv(i)] = -DD * j; }
+130,131c137,138
+<             let mut lo = zero(); lo[0] = a8; lo[st.rho(c)] -= 8 * kap + 1; los.push((je, lo));
+<             let mut up = zero(); up[0] = b8; up[st.rho(c)] -= 8 * kap + 7; ups.push((je, up));
+---
+>             let mut lo = zero(); lo[0] = a8; lo[st.rho(c)] -= DD * kap + 1; los.push((je, lo));
+>             let mut up = zero(); up[0] = b8; up[st.rho(c)] -= DD * kap + DD - 1; ups.push((je, up));
+134,135c141,142
+<                 let mut lo = zero(); lo[st.rho(i)] = 8 * m + 1; if !st.unit { lo[st.yv(i)] = -8 * je; } lo[st.rho(c)] -= 8 * kap + 1; los.push((je, lo));
+<                 let mut up = zero(); up[st.rho(i)] = 8 * m + 7; if !st.unit { up[st.yv(i)] = -8 * je; } up[st.rho(c)] -= 8 * kap + 7; ups.push((je, up));
+---
+>                 let mut lo = zero(); lo[st.rho(i)] = DD * m + 1; if !st.unit { lo[st.yv(i)] = -DD * je; } lo[st.rho(c)] -= DD * kap + 1; los.push((je, lo));
+>                 let mut up = zero(); up[st.rho(i)] = DD * m + DD - 1; if !st.unit { up[st.yv(i)] = -DD * je; } up[st.rho(c)] -= DD * kap + DD - 1; ups.push((je, up));
+139c146
+<         for (ju, up) in &ups { for (jl, lo) in &los { let mut f = zero(); for t in 0..=NVMAX { f[t] = jl * up[t] - ju * lo[t]; } f[st.rho(c)] -= 8 * ju * jl; out.push(f); } }
+---
+>         for (ju, up) in &ups { for (jl, lo) in &los { let mut f = zero(); for t in 0..=NVMAX { f[t] = jl * up[t] - ju * lo[t]; } f[st.rho(c)] -= DD * ju * jl; out.push(f); } }
+158,159c165,166
+<             let mut lo = zero(); lo[st.rho(c)] = 8 * me + 1; let mut hi = zero(); hi[st.rho(c)] = 8 * me + 7;
+<             if !st.unit { lo[st.yv(c)] = -8 * je; hi[st.yv(c)] = -8 * je; }
+---
+>             let mut lo = zero(); lo[st.rho(c)] = DD * me + 1; let mut hi = zero(); hi[st.rho(c)] = DD * me + DD - 1;
+>             if !st.unit { lo[st.yv(c)] = -DD * je; hi[st.yv(c)] = -DD * je; }
+164,165c171,172
+<                 let mut gl = zero(); gl[st.rho(i)] = 8 * m + 1; let mut gh = zero(); gh[st.rho(i)] = 8 * m + 7;
+<                 if !st.unit { gl[st.yv(i)] = -8 * je; gh[st.yv(i)] = -8 * je; }
+---
+>                 let mut gl = zero(); gl[st.rho(i)] = DD * m + 1; let mut gh = zero(); gh[st.rho(i)] = DD * m + DD - 1;
+>                 if !st.unit { gl[st.yv(i)] = -DD * je; gh[st.yv(i)] = -DD * je; }

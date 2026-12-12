@@ -1,0 +1,16 @@
+16c16
+< const SC: f64 = 8.0; const SCR: f64 = 524288.0; // SCR: engine-internal integer row scale (8 * 2^16), so shifted cuts g -/+ 2^-19 stay integral
+---
+> const SC: f64 = 9.0; const SCR: f64 = 589824.0; // OPUS_CAI67 D=9 port: scale 9, SCR = 9 * 2^16 (shifted cuts g -/+ e/SCR)
+660c660
+<     assert!(d == 8.0, "level 1/8 only");
+---
+>     assert!(d == 9.0, "D=9 port: level 1/9 only");
+699,701c699,701
+<     s += &format!("mode {}\nn {}\nnv {}\nscale 8\n", if cfg.zp { "unit" } else { "phase" }, cfg.n, cfg.nv);
+<     for w in &cfg.wins { s += &format!("win {} {} {}\n", w.0, (w.1 * 8.0).round() as i64, (w.2 * 8.0).round() as i64); }
+<     for f in &cfg.rootf { s += "root"; for i in 0..=cfg.nv { let x = f[i] * SC; assert!((x - x.round()).abs() < 1e-9, "root row not integral at scale 8"); s += &format!(" {}", x.round() as i64); } s += "\n"; }
+---
+>     s += &format!("mode {}\nn {}\nnv {}\nscale 9\n", if cfg.zp { "unit" } else { "phase" }, cfg.n, cfg.nv);
+>     for w in &cfg.wins { s += &format!("win {} {} {}\n", w.0, (w.1 * 9.0).round() as i64, (w.2 * 9.0).round() as i64); }
+>     for f in &cfg.rootf { s += "root"; for i in 0..=cfg.nv { let x = f[i] * SC; assert!((x - x.round()).abs() < 1e-9, "root row not integral at scale 9"); s += &format!(" {}", x.round() as i64); } s += "\n"; }

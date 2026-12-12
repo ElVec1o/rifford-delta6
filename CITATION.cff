@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this record, please cite it as below."
+title: "The one-round constant Delta^1_6 = 1/9 for six runners: computer-assisted proof, certificates, and a conditional Lean 4 theorem"
+version: 1.0.0
+date-released: 2026-12-12
+license: CC-BY-4.0
+authors:
+  - family-names: Bonfioli
+    given-names: Vico
+abstract: "Computer-assisted proof, checked by the author's own checkers and not peer reviewed, that the one-round constant Delta^1_6 equals 1/9, with certificates and Rust sources, and a Lean 4 file set proving the conclusion conditionally on ten explicit hypotheses. Code, computations and text were produced by Claude (Anthropic) under the author's direction."

@@ -1,0 +1,5 @@
+note: statement Z9_3_R40 matches the checker's table (windows, root rows)
+note: PINNED statement Z9_3_R40: n=6 unit=true windows(scale 9)=[4/9,8/9]+[10/9,17/9]+[19/9,24/9] extra root rows (scale 9, [const, rho_2..]) = [36, 0, 0, 0, 0, -360]
+stats: nodes=2644004 leaves=2643918 children=2644000 dead=0 close_empty=0 close_split=53 items=53 facts=50894831 proved_by_rounding=50750336 small_den=144278 exact_basis=44 exact_lp=173 empty_cells=0 shifted_cuts=1 maxden=4180 failures=0
+error: bf07b03f53cc0bc1: UNRES record: certificate incomplete
+VERDICT REJECT /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/z1_slab/chk/Z9_3_fix
