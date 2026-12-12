@@ -1,6 +1,6 @@
 # The one-round constant Delta^1_6 = 1/9 for six runners: computer-assisted proof, certificates, and a Lean 4 reduction theorem
 
-2026-12-12. Author: Vico Bonfioli. Licence: CC-BY-4.0 (`LICENSE.md`). **Not peer reviewed.** Version 1.0.0 (local staging, not yet published).
+2026-12-12. Author: Vico Bonfioli. Licence: CC-BY-4.0 (`LICENSE.md`). **Not peer reviewed.** Version 1.0.0 (DOI 10.5281/zenodo.25133674).
 Companion for Prof. Rifford and any interested reader to the result **Delta^1_6 = 1/9**, obtained by our own checkers (not by Lean), together with a Lean 4 file set that reduces the lower bound to ten explicit finite statements (hypotheses). The reduction is built in the development tree, not in a from-scratch CI run.
 
 ## Statement
