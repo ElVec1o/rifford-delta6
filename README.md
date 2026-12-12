@@ -79,3 +79,7 @@ The code, computations and text in this repository were produced by Claude (Anth
 See `docs/FILES.md`. Large certificates are release assets, hash-pinned in `data/SHA256SUMS` and `data/ASSETS.md`. Check files with `scripts/verify_hashes.sh`.
 
 Related releases (this record is a supplement to them): 10.5281/zenodo.25103754, 10.5281/zenodo.25022471, 10.5281/zenodo.24953580.
+
+
+## Dependencies
+`lean/LRSpectrumFull/Delta5/Statement.lean` (the one-round statement definitions, 190 lines, imports only `RiffordN5.Rules`) was not part of an earlier release and is included here. The remaining imports (`CoveringEffective`, `RiffordN5.Rules`, `RiffordN6.Main`) are in the rifford-n6 v1.1.0 release (DOI 10.5281/zenodo.25103754). The Lean files here have been built in the development tree, not in a from-scratch CI run.
