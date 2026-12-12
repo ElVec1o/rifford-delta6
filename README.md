@@ -18,7 +18,7 @@ w_6 = (642780, 803475, 514224, 369499, 283329, 462079)/100000. Hence Delta^1_6 =
 | Ten explicit hypotheses HM6_40, HZ1..HZ6, HV9b, HP1, HL23 | **hypotheses in Lean, not proved in Lean**; each is discharged only by a computation in the list below, or by the Rifford N_6 release (HP1, HL23; these two are CHECKED-BY-OUR-CHECKER, n6check, our N_6 release, not external citations) |
 | Computer-checked by our own checkers only | see next table; no independent referee, no Lean proof of these computations |
 | Fidelity of the Lean hypothesis statements against the engine/checker input headers | checked by a script, all items MATCH (`docs/FIDELITY.md`); this is a consistency check, not a proof |
-| Hardened-checker re-run of V9b_40r | **pending**, expected hash 24e04611565b5b2f. TODO-FILL when verdict_V9b_40r.txt is non-empty (it was empty at assembly time, the hardened run was still running). If the hash is not reproduced the claim must be withdrawn |
+| Hardened-checker re-run of V9b_40r | **PASS under the hardened chk9 (2026-12-13, 76 min wall): hash 24e04611565b5b2f reproduced, hdrhash 4b301dd620f1d54a, hash_with_header 3cfe76a8cd32b079; 23,580,048 nodes, 897,831,660 facts, failures=0 (`data/verdict_V9b_40r.txt`)** |
 
 ## Computer-checked inputs (our own checkers only)
 
@@ -31,7 +31,7 @@ w_6 = (642780, 803475, 514224, 369499, 283329, 462079)/100000. Hence Delta^1_6 =
 | HZ4 | 2, slab [4,5] | Z9_4_R40 | PASS 51fd08b819bf74b5 | PASS 51fd08b819bf74b5 |
 | HZ5 | 2, slab [5,6] | Z9_5_R40 | PASS 9bfa2daf9974667a | PASS 9bfa2daf9974667a |
 | HZ6 | 2, slab [6,27/4] | Z9_6_R40 | PASS 2f2b8302d3132f4c | PASS 2f2b8302d3132f4c |
-| HV9b | 4, z_1 in [81/8,100/9] | V9b_40r | PASS 24e04611565b5b2f (`data/verdicts_original_checker/verdict_V9b_40r_chk9.txt`), repaired copy | **pending**, expected hash 24e04611565b5b2f. TODO-FILL when verdict_V9b_40r.txt is non-empty |
+| HV9b | 4, z_1 in [81/8,100/9] | V9b_40r | PASS 24e04611565b5b2f (`data/verdicts_original_checker/verdict_V9b_40r_chk9.txt`), repaired copy | **PASS** under the hardened chk9, hash 24e04611565b5b2f reproduced (`data/verdict_V9b_40r.txt`) |
 | HP1, HL23 | 3, 5 | P1 = St(6; W_3) and L2_3 = St(5; {2,3,4,5} x {0}) at 1/8 | from the Rifford N_6 release (rifford-n6 v1.1.0), n6check PASS hashes fec8502f87e76d03 and 1508d49ff259bb09 as recorded in `docs/THEOREM6.md`; not re-run here | not re-run |
 
 Verdict files: `data/verdict_*.txt` (hardened checker), `data/verdicts_original_checker/` (original ported checker). `verdict_Z9_3_rest.txt` there is the verdict of the *first, incomplete* Z9_3 run (REJECT, one UNRES record); it is kept to document why the repaired copy exists. In the Z9_3 repair, two `done.log` lines were replaced after re-running two items with a modified engine. V9b_40r was completed the same way: V9b_40 ended with unres = 2 (item 39199f9306a231ed); `resfix` (`r2_resV9b.sh`) made 2 grafts and edited one log line (done.log line 89, unres 2 to 0; hash 2c0e79119ccfb1e4 to 3c85b305d46351a5). In both cases the engine is outside the trust base and the checker alone certifies the final tree (`docs/THEOREM6.md`, `docs/readers/READER2.md`).
@@ -71,7 +71,7 @@ To build, place the four files in a checkout that contains those modules (the de
 - No independent referee: the certificates are accepted only by our own checkers (`chk9`, `n6check`, `chk2`, and the hardened copy). Their soundness proofs were read by one reader seat only for the port diff and the verdicts (`docs/readers/`).
 - Method M (case 1): the run was reproduced, its soundness proof and the cross-check of two implementations were not re-read.
 - The sorted-z reduction and Lemmas A6/U are proved in prose and built in Lean in the development tree, not in a from-scratch CI run; the Lean files here have not been rebuilt in this repository.
-- Hardened re-run of V9b_40r is not finished (pending, see above). A latent checker hazard (H4, DEAD then CLOSE 1) is rejected in the hardened copy but no certificate exercises it.
+- Hardened re-run of V9b_40r: PASS, hash reproduced (see above). A latent checker hazard (H4, DEAD then CLOSE 1) is rejected in the hardened copy but no certificate exercises it.
 - No claim about priority or novelty of the value 1/9 relative to the literature.
 
 ## Cost map for a Lean port

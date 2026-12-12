@@ -64,14 +64,14 @@ Verdicts (full mode, thr=2, table `cai67/cert9/certified9.tab`, original ported 
 | Z9_4_R40 | 51fd08b819bf74b5 | PASS, same hash | 118,416 |
 | Z9_5_R40 | 9bfa2daf9974667a | PASS, same hash | 447,220 |
 | Z9_6_R40 | 2f2b8302d3132f4c | PASS, same hash | 1,901,821 |
-All six: `matches the checker's table`, pinned, failures = 0, dead = close_empty = 0 (chk_hard/VERDICTS.md, verdict_*.txt). V9b_40r: PASS under the ported chk9 (two runs, hash 24e04611565b5b2f); re-check under the hardened chk9 pending (see the V9b_40r entry in the section on cases 3 to 5).
+All six: `matches the checker's table`, pinned, failures = 0, dead = close_empty = 0 (chk_hard/VERDICTS.md, verdict_*.txt). V9b_40r: PASS under the ported chk9 (two runs, hash 24e04611565b5b2f); re-check under the hardened chk9: PASS, same hash.
 
 ## Case 3 to 5 inputs (P1, L2_3: CHECKED-BY-OUR-CHECKER; Lean reduction)
 **Lemma A6** (OPUS_CAI67 section 1; PROVED by the author, RE-DERIVED by the reader READER2 B3, B5, B6) from P1 = St(6; W_3) at level 1/8 (N_6 release, n6check VERDICT PASS, hash fec8502f87e76d03; CHECKED-BY-OUR-CHECKER, not an external citation). Lemma W' (FABLE_N6C 3.1) is not used: READER2 B6, READER3, and the Lean proof does not invoke it.
 **Lemma U** (FABLE_N6F 1.3, RE-DERIVED by the reader) from L2_3 = St(5; {2,3,4,5} x {0}) at 1/8 (hash 1508d49ff259bb09; N_6 release, n6check PASS; CHECKED-BY-OUR-CHECKER).
 **V9b_40r**: unit frame, 81/8 <= z_1 <= 100/9, z_2 <= (89/9) z_1, z_6 >= 40, 23,580,048 nodes; the verdict prints items=88 (done.log has 89 lines, the seed line being one of them); original chk9 PASS hash 24e04611565b5b2f (cert9/V9b_40r.verdict), re-run by the T2 seat of the Z-chain (chk/v9b_mine.verdict, 114 min) PASS same hash.
 Repair record (READER3 item 5): V9b_40r is not the engine's raw output. V9b_40 ended with unres = 2 (item 39199f9306a231ed). V9b_40r is the copy after `resfix` (cai67/r2_resV9b.sh, which reruns with `resfix=39199f9306a231ed`): 2 grafts; done.log line 89 changed from unres 2 to 0 (one log line edited); done.log hash 2c0e79119ccfb1e4 -> 3c85b305d46351a5 (done.log.orig kept beside done.log). Same treatment as Z9_3: repaired copy, the engine is outside the trust base, the checker alone certifies the final tree. (No separate NOTE file exists for V9b_40r; cert9/V9a_16.NOTE.txt concerns only the stopped V9a_16 run, superseded by the Z9 slabs.)
-Hardened re-check of V9b_40r: PENDING. Expected hash 24e04611565b5b2f. TODO-FILL when verdict_V9b_40r.txt is non-empty (print the hdrhash too). If the hash is not reproduced, the claim must be withdrawn until resolved. Public wording: "V9b_40r: PASS under the ported chk9 (two runs, hash 24e04611565b5b2f); re-check under the hardened chk9 pending".
+Hardened re-check of V9b_40r: **PASS** (2026-12-13): PASS under the hardened chk9 (2026-12-13, 76 min wall): hash 24e04611565b5b2f reproduced, hdrhash 4b301dd620f1d54a, hash_with_header 3cfe76a8cd32b079; 23,580,048 nodes, 897,831,660 facts, failures=0 (`data/verdict_V9b_40r.txt`).
 The eight D = 9 lists L1a..L2_3 (chk9 PASS, `cai67/cert9`) are menus for Lemma ICW inside the Z9 and V9b certificates (the table `certified9.tab`).
 
 ## Equality (Job 2, EQUALITY/RESULT.md)
@@ -85,7 +85,7 @@ Jobs 1 and 2 succeeded (case 1 re-run and saved; equality exact). Given that, an
 ## What remains unread or unverified
 - Soundness proofs behind chk9/n6check (Lemma P, Lemma M, cascade, Lemma ICW) were read by READER2 (only the port diff and the six verdicts), not by me; the original N_6 checker is trusted from the N_6 release.
 - Method M and chk2 (case 1): soundness read once (CHECK_OPUS2 section 1: CORRECT); the run was reproduced; no independent re-implementation at [1,40]^6 and 1/9.
-- P1 and L2_3 at 1/8 are N_6 release inputs (CHECKED-BY-OUR-CHECKER), not re-run; the V9b_40r hardened re-run is pending.
+- P1 and L2_3 at 1/8 are N_6 release inputs (CHECKED-BY-OUR-CHECKER), not re-run; the V9b_40r hardened re-run passed with the same hash.
 - Z9_3 and V9b_40r: repair by a modified engine (outside trust base; the final trees are checker-certified).
 - chk9 latent hazard H4 (DEAD then CLOSE 1) is closed in the hardened copy by rejection; no certificate here exercises it (dead = close_empty = 0 in every verdict), and I have no synthetic certificate that exercises it, so the new rejection is untested by a positive control.
 - The reader mutation controls z1_rename, z4_perm, z4_narrow, z4_rowR and the Z control z2_dropwin now REJECT at the unpinned-id gate, so under the hardened binary they no longer exercise the walk (the earlier binary rejected them inside the walk: READER2 A6).

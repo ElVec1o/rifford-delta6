@@ -47,6 +47,6 @@ Per statement:
 - No Lean-side checker for any of these certificates exists; the kernel cost per node is not measured.
 - The soundness proofs behind chk9 (Lemma P, M, cascade, ICW) are proved at level 1/8 in Lean; the level-1/9 scale-9 instances are not in Lean, and chk9 itself (port diff, 14 hunks) was read by one reader only.
 - Method M (HM6_40) soundness: not re-read by this seat; one independent re-implementation cross-check exists (CHECK_OPUS2.md), not verified here.
-- The hardened-checker re-run of V9b was reported in THEOREM6.md as pending ("hardened re-run below"); the two PASS runs listed here are the original binary and the Z-chain seat's re-run, both hash 24e04611565b5b2f.
+- The hardened-checker re-run of V9b passed on 2026-12-13 with the same hash 24e04611565b5b2f (see THEOREM6.md); the two PASS runs listed here are the original binary and the Z-chain seat's re-run, both hash 24e04611565b5b2f.
 - Equality half: the Lean theorem `level_six` is a kernel-checked fact (existing); `Assembly.lean` uses it for the upper bound F_1(w_6) <= 1/9 and for the lower bound it uses the hypotheses.
 - Statement fidelity: ZUnit quantifies over sorted omega in [1,inf)^5 with omega_5 >= R/b; the engine enumerates the sorted chamber with root rows as listed in THEOREM6.md. The window tables in Statements.lean were typed from `run_z.sh` and THEOREM6.md and cross-read against both; they were not machine-compared with the checker's table.

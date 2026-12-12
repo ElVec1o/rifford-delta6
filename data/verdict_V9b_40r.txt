@@ -1,0 +1,8 @@
+note: statement V9b_40 matches the checker's table (windows, root rows)
+note: PINNED statement V9b_40: n=7 unit=true windows(scale 9)=[1/9,8/9] extra root rows (scale 9, [const, rho_2..]) = [-81, 900, 0, 0, 0, 0, 0] [72, -729, 0, 0, 0, 0, 0] [0, -81, 801, 0, 0, 0, 0] [9, 0, 0, 0, 0, 0, -360]
+stats: nodes=23580048 leaves=23579960 children=23579959 dead=0 close_empty=0 close_split=88 items=88 facts=897831660 proved_by_rounding=897330965 small_den=478047 exact_basis=3939 exact_lp=18709 empty_cells=0 shifted_cuts=4 maxden=5031 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/general_law/cai67/cert9/V9b_40r id=V9b_40 hash=24e04611565b5b2f hdrhash=4b301dd620f1d54a hash_with_header=3cfe76a8cd32b079
+
+real	76m46.536s
+user	150m32.197s
+sys	0m41.968s
